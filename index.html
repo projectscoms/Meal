@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জুলাই মাসের মেস হিসাব | Premium Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 50% 0%, #1e293b, #0f172a 70%);
+            color: #e2e8f0;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #34d399, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .table-bg:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+        .table-bg:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        ::-webkit-scrollbar { height: 8px; width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        
+        <!-- Header Section -->
+        <header class="mb-10 text-center">
+            <span class="bg-blue-600/20 text-blue-300 text-sm font-medium px-4 py-1 rounded-full mb-3 inline-block border border-blue-500/30">জুলাই মাস</span>
+            <h1 class="text-4xl md:text-5xl font-bold gradient-text mb-2">মেস হিসাব ব্যবস্থাপনা</h1>
+            <p class="text-slate-400">মাসিক বাজার, মিল ও খরচের সম্পূর্ণ বিবরণ</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div class="glass-card rounded-2xl p-6 transform hover:scale-105 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-slate-300 text-lg">মোট বাজার খরচ</h3><span class="text-2xl">🛒</span>
+                </div>
+                <p class="text-3xl font-bold text-emerald-400">৳ ১৫,৭৫০</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 transform hover:scale-105 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-slate-300 text-lg">মোট জমা</h3><span class="text-2xl">💰</span>
+                </div>
+                <p class="text-3xl font-bold text-blue-400">৳ ১৫,৭৫০</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 transform hover:scale-105 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-slate-300 text-lg">মোট মিল</h3><span class="text-2xl">🍲</span>
+                </div>
+                <p class="text-3xl font-bold text-amber-400">৩৯৩ টি</p>
+            </div>
+            <div class="glass-card rounded-2xl p-6 transform hover:scale-105 transition duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-slate-300 text-lg">প্রতি মিলের হার</h3><span class="text-2xl">📊</span>
+                </div>
+                <p class="text-3xl font-bold text-purple-400">৳ ৪০.০৮</p>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-semibold mb-4 text-slate-200">সদস্য ভিত্তিক জমা ও খরচ</h3>
+                <div style="height: 300px;"><canvas id="costChart"></canvas></div>
+            </div>
+            <div class="glass-card rounded-2xl p-6">
+                <h3 class="text-xl font-semibold mb-4 text-slate-200">ব্যালেন্স স্ট্যাটাস (জমা - খরচ)</h3>
+                <div style="height: 300px;"><canvas id="balanceChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Final Settlement Section -->
+        <div class="glass-card rounded-2xl p-6 mb-10 border-l-4 border-blue-500">
+            <h3 class="text-xl font-semibold mb-6 text-slate-200">🤝 চূড়ান্ত লেনদেন (Final Settlement)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Payers -->
+                <div>
+                    <h4 class="text-red-400 font-semibold mb-4 flex items-center gap-2"><span class="bg-red-500/20 p-1 rounded">↓</span> যারা টাকা দেবে</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">সাইফ</span>
+                            <span class="text-red-400 font-bold">৳ ৪৫৪.২০ দেবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">সামিউল</span>
+                            <span class="text-red-400 font-bold">৳ ২০৩.২৪ দেবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">আকাশ</span>
+                            <span class="text-red-400 font-bold">৳ ১৪৪.০৮ দেবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">মেহেদী</span>
+                            <span class="text-red-400 font-bold">৳ ১৪৪.০৮ দেবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">প্রান্ত</span>
+                            <span class="text-red-400 font-bold">৳ ৪৩.৮৯ দেবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">তামীম</span>
+                            <span class="text-red-400 font-bold">৳ ৩.৮২ দেবে</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Receivers -->
+                <div>
+                    <h4 class="text-emerald-400 font-semibold mb-4 flex items-center gap-2"><span class="bg-emerald-500/20 p-1 rounded">↑</span> যারা টাকা পাবে</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">লালন</span>
+                            <span class="text-emerald-400 font-bold">৳ ৭১৬.৬০ পাবে</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-800/40 p-3 rounded-lg">
+                            <span class="text-slate-200">সাম্য</span>
+                            <span class="text-emerald-400 font-bold">৳ ২৭৬.৭২ পাবে</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 border border-slate-700 rounded-lg text-center">
+                        <p class="text-slate-400 text-sm">ব্যালেন্স সমতা</p>
+                        <p class="text-xl font-bold text-blue-400 mt-1">৳ ০.০০ (হিসাব মিলেছে)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Individual Summary Table -->
+        <div class="glass-card rounded-2xl p-6 mb-10 overflow-x-auto">
+            <h3 class="text-xl font-semibold mb-4 text-slate-200">সদস্যদের মোট হিসাব</h3>
+            <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                    <tr class="border-b border-slate-600 text-slate-400">
+                        <th class="py-3 px-2">নাম</th>
+                        <th class="py-3 px-2 text-center">মোট মিল</th>
+                        <th class="py-3 px-2 text-right">মিল বাবদ খরচ</th>
+                        <th class="py-3 px-2 text-right">মোট জমা</th>
+                        <th class="py-3 px-2 text-right">ফাইনাল হিসাব</th>
+                    </tr>
+                </thead>
+                <tbody id="summaryTableBody" class="font-medium"></tbody>
+            </table>
+        </div>
+
+        <!-- Expenses Section -->
+        <div class="glass-card rounded-2xl p-6 mb-10">
+            <h3 class="text-xl font-semibold mb-4 text-slate-200">বাজারের খরচের খাতসমূহ (Expenses)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div id="expensesList" class="contents"></div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-600 flex justify-between items-center font-bold text-lg">
+                <span class="text-slate-300">সর্বমোট খরচ:</span>
+                <span class="text-red-400">৳ ১৫,৭৫০</span>
+            </div>
+        </div>
+
+        <!-- Daily Meal Tracking -->
+        <div class="glass-card rounded-2xl p-6 mb-10">
+            <h3 class="text-xl font-semibold mb-4 text-slate-200">দৈনিক মিল ট্র্যাকিং (৩১ দিন)</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse min-w-[1000px]">
+                    <thead id="mealTableHead"></thead>
+                    <tbody id="dailyMealTableBody" class="text-sm"></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">* '0' মানে সেদিন মিল অফ ছিল।</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Corrected Data
+        const membersData = [
+            { name: "প্রান্ত", meals: 51.0, cost: 2043.89, deposit: 2000, balance: -43.89, daily: [2.5, 2.5, 2, 2.5, 2.5, 0, 0, 0, 0, 0, 1, 2.5, 2.5, 2, 2.5, 1.5, 1.5, 2.5, 2, 2.5, 1.5, 1, 2, 2, 1.5, 2, 1.5, 1, 1.5, 2, 2.5] },
+            { name: "আকাশ", meals: 53.5, cost: 2144.08, deposit: 2000, balance: -144.08, daily: [2, 2.5, 2, 2.5, 2, 0, 0, 0, 0, 0, 1, 2.5, 2.5, 2, 2, 1.5, 1.5, 2.5, 2.5, 2.5, 1.5, 1, 2, 2, 2.5, 2.5, 2.5, 1, 2, 2.5, 2.5] },
+            { name: "সামিউল", meals: 42.5, cost: 1703.24, deposit: 1500, balance: -203.24, daily: [2.5, 2.5, 2, 2.5, 1.5, 0, 0, 0, 1, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 0, 0, 0, 0, 1, 2, 1, 2, 2, 2.5] },
+            { name: "তামীম", meals: 50.0, cost: 2003.82, deposit: 2000, balance: -3.82, daily: [2.5, 2.5, 2, 2.5, 1.5, 0, 0, 0, 0, 0, 1, 2.5, 2.5, 2, 2.5, 1.5, 0.5, 2.5, 2.5, 2.5, 1.5, 0.5, 2, 2.5, 1.5, 2.5, 1.5, 1, 1.5, 2, 2.5] },
+            { name: "মেহেদী", meals: 53.5, cost: 2144.08, deposit: 2000, balance: -144.08, daily: [2.5, 2.5, 2, 2.5, 1.5, 0, 0, 0, 0, 0, 1, 2, 2.5, 2, 2.5, 1.5, 1.5, 2.5, 2.5, 2.5, 1.5, 1, 2, 2.5, 2.5, 2.5, 2.5, 1, 1.5, 2.5, 2.5] },
+            { name: "সাইফ", meals: 55.0, cost: 2204.20, deposit: 1750, balance: -454.20, daily: [2, 2, 2, 2, 2, 0, 0, 0, 1, 2, 1, 2, 2, 2, 2, 1, 2, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 4, 3.5, 3.5] },
+            { name: "লালন", meals: 44.5, cost: 1783.40, deposit: 2500, balance: 716.60, daily: [2.5, 2, 2, 2.5, 2.5, 0, 0, 0, 0, 0, 0, 1, 2.5, 2, 2.5, 1.5, 1.5, 2, 2.5, 2.5, 1.5, 1, 2, 2.5, 1.5, 2.5, 2.5, 1, 0.5, 0, 0] },
+            { name: "সাম্য", meals: 43.0, cost: 1723.28, deposit: 2000, balance: 276.72, daily: [2, 2, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 2, 2, 1, 1.5, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 1, 2, 2, 2.5] }
+        ];
+
+        const expensesData = [
+            { desc: "চাল কেনা", who: "তামীম", amount: 120 },
+            { desc: "বড় বাজার", who: "আকাশ + প্রান্ত", amount: 4790 },
+            { desc: "মরিচ কেনা", who: "তামীম", amount: 60 },
+            { desc: "বাজার", who: "সাম্য", amount: 100 },
+            { desc: "বাজার", who: "সামিউল", amount: 70 },
+            { desc: "ভাড়া / গ্যাস (ফেরত দেওয়া হয়েছে)", who: "আকাশ", amount: 50 },
+            { desc: "বড় বাজার", who: "মেহেদী + লালন", amount: 4820 },
+            { desc: "বড় বাজার", who: "তামীম + সাম্য", amount: 5280 },
+            { desc: "ডিম-ডাল", who: "মেস", amount: 190 },
+            { desc: "আলু ও মরিচ", who: "মেস", amount: 140 },
+            { desc: "ডিম", who: "লালন", amount: 80 },
+            { desc: "পেঁয়াজ", who: "মেস", amount: 50 }
+        ];
+
+        const bnNum = (num) => num.toLocaleString('bn-BD', { maximumFractionDigits: 2 });
+
+        // 1. Populate Summary Table
+        const summaryBody = document.getElementById('summaryTableBody');
+        membersData.forEach(m => {
+            // Balance < 0 means they have to pay extra
+            const balanceColor = m.balance < 0 ? 'text-red-400' : 'text-emerald-400';
+            const statusText = m.balance < 0 ? 'দেবে' : 'পাবে';
+            
+            summaryBody.innerHTML += `
+                <tr class="table-bg border-b border-slate-700">
+                    <td class="py-3 px-2 font-semibold">${m.name}</td>
+                    <td class="py-3 px-2 text-center">${bnNum(m.meals)}</td>
+                    <td class="py-3 px-2 text-right">৳ ${bnNum(m.cost)}</td>
+                    <td class="py-3 px-2 text-right">৳ ${bnNum(m.deposit)}</td>
+                    <td class="py-3 px-2 text-right ${balanceColor} font-bold">৳ ${bnNum(Math.abs(m.balance))} ${statusText}</td>
+                </tr>
+            `;
+        });
+
+        // 2. Populate Expenses
+        const expList = document.getElementById('expensesList');
+        expensesData.forEach(e => {
+            expList.innerHTML += `
+                <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700 flex justify-between items-center">
+                    <div>
+                        <p class="text-slate-200 font-medium">${e.desc}</p>
+                        <p class="text-slate-400 text-sm">${e.who}</p>
+                    </div>
+                    <p class="text-amber-400 font-bold whitespace-nowrap">৳ ${bnNum(e.amount)}</p>
+                </div>
+            `;
+        });
+
+        // 3. Populate Daily Meal Table Headers
+        const mealTableHead = document.getElementById('mealTableHead');
+        let headerHtml = `
+            <tr class="border-b border-slate-600 text-slate-400">
+                <th class="py-3 px-2 text-left sticky left-0 bg-slate-900/80 z-10">নাম</th>`;
+        for(let i=1; i<=31; i++) {
+            headerHtml += `<th class="py-3 px-1 w-10 text-center text-sm">${bnNum(i)}</th>`;
+        }
+        headerHtml += `<th class="py-3 px-2 text-center bg-slate-800/50">মোট</th></tr>`;
+        mealTableHead.innerHTML = headerHtml;
+
+        // 4. Populate Daily Meal Table Body
+        const dailyBody = document.getElementById('dailyMealTableBody');
+        membersData.forEach(m => {
+            let dailyHtml = `<tr class="table-bg border-b border-slate-700">
+                <td class="py-2 px-2 text-left font-medium sticky left-0 bg-slate-900/80 z-10">${m.name}</td>`;
+            m.daily.forEach(meal => {
+                const mealColor = meal === 0 ? 'text-slate-600' : 'text-slate-200';
+                dailyHtml += `<td class="py-2 px-1 text-center ${mealColor}">${bnNum(meal)}</td>`;
+            });
+            dailyHtml += `<td class="py-2 px-2 text-center font-bold text-amber-400 bg-slate-800/50">${bnNum(m.meals)}</td></tr>`;
+            dailyBody.innerHTML += dailyHtml;
+        });
+
+        // 5. Charts Configuration
+        Chart.defaults.font.family = "'Hind Siliguri', sans-serif";
+        Chart.defaults.color = '#e2e8f0';
+
+        const ctx1 = document.getElementById('costChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: membersData.map(m => m.name),
+                datasets: [
+                    { label: 'খরচ', data: membersData.map(m => m.cost), backgroundColor: 'rgba(239, 68, 68, 0.6)', borderColor: 'rgba(239, 68, 68, 1)', borderWidth: 1 },
+                    { label: 'জমা', data: membersData.map(m => m.deposit), backgroundColor: 'rgba(59, 130, 246, 0.6)', borderColor: 'rgba(59, 130, 246, 1)', borderWidth: 1 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#e2e8f0' } } }, scales: { y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } } }
+        });
+
+        const ctx2 = document.getElementById('balanceChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'doughnut',
+            data: {
+                labels: membersData.map(m => m.name),
+                datasets: [{
+                    label: 'ব্যালেন্স',
+                    data: membersData.map(m => Math.abs(m.balance)),
+                    backgroundColor: membersData.map(m => m.balance < 0 ? '#ef4444' : '#10b981'),
+                    borderColor: '#0f172a',
+                    borderWidth: 2
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: '#e2e8f0' } }, tooltip: { callbacks: { label: function(context) { let label = context.label || ''; let value = context.raw || 0; let member = membersData[context.dataIndex]; let status = member.balance < 0 ? 'দেবে' : 'পাবে'; return `${label}: ৳ ${bnNum(value)} (${status})`; } } } } }
+        });
+    </script>
+</body>
+</html>
